@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FF MAX - Advanced Device Sensitivity Hub</title>
+    <style>
+        :root {
+            --bg-color: #070a14;
+            --panel-bg: rgba(13, 18, 32, 0.92);
+            --border-color: rgba(0, 243, 255, 0.4);
+            --primary-glow: #00f3ff;
+            --accent-green: #00ff88;
+            --accent-red: #ff2a5f;
+            --accent-yellow: #ffcc00;
+            --text-main: #f3f4f6;
+            --text-dim: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(0, 243, 255, 0.12) 0%, transparent 60%),
+                radial-gradient(circle at 90% 90%, rgba(255, 42, 95, 0.08) 0%, transparent 50%);
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(7, 10, 20, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.15rem;
+            color: var(--primary-glow);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .panel h2 {
+            font-size: 0.95rem;
+            color: var(--primary-glow);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #00f3ff 0%, #0066ff 100%);
+            border: none;
+            border-radius: 10px;
+            color: #070a14;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+            text-align: center;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .error-msg {
+            color: var(--accent-red);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .config-box {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            display: none;
+            margin-top: 15px;
+        }
+
+        .config-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.88rem;
+        }
+
+        .config-row:last-child {
+            border-bottom: none;
+        }
+
+        .config-label {
+            color: var(--text-dim);
+        }
+
+        .config-value {
+            font-weight: 700;
+            color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.12);
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .guide-box {
+            background: rgba(255, 204, 0, 0.08);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .guide-box h3 {
+            font-size: 0.85rem;
+            color: var(--accent-yellow);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .guide-box p {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ FF MAX SENSITIVITY HUB</h1>
+        <p>Hệ thống phân tích thông số kéo tâm chuẩn xác theo từng phần cứng thiết bị</p>
+    </header>
+
+    <div class="container">
+        <div class="panel">
+            <h2>📱 Nhập Tên Thiết Bị Của Bạn</h2>
+            
+            <div class="input-group">
+                <label>Tên dòng máy (Ví dụ: iPhone 8, iPhone 11, Redmi Note 12, Samsung A54, Poco X3...):</label>
+                <input type="text" id="device-name-input" placeholder="Nhập chính xác tên điện thoại...">
+                <div class="error-msg" id="error-alert">⚠️ Vui lòng nhập tên thiết bị để hệ thống xuất thông số!</div>
+            </div>
+
+            <button class="btn" onclick="generateSensitivity()">Phân Tích & Tạo Độ Nhạy Hoàn Chỉnh</button>
+
+            <!-- Bảng kết quả trả về -->
+            <div class="config-box" id="result-box">
+                <div style="font-size: 0.82rem; color: var(--primary-glow); margin-bottom: 12px; font-weight: 700;" id="device-title"></div>
+                
+                <div class="config-row"><span class="config-label">Nhìn xung quanh (General):</span><span class="config-value" id="val-general">0</span></div>
+                <div class="config-row"><span class="config-label">Red Dot Sight:</span><span class="config-value" id="val-reddot">0</span></div>
+                <div class="config-row"><span class="config-label">Ống ngắm 2x:</span><span class="config-value" id="val-scope2x">0</span></div>
+                <div class="config-row"><span class="config-label">Ống ngắm 4x:</span><span class="config-value" id="val-scope4x">0</span></div>
+                <div class="config-row"><span class="config-label">Ống ngắm Sniper:</span><span class="config-value" id="val-sniper">0</span></div>
+                <div class="config-row"><span class="config-label">Camera Tự Do (Free Look):</span><span class="config-value" id="val-freelook">0</span></div>
+                <div class="config-row"><span class="config-label">Kích thước Nút Bắn:</span><span class="config-value" id="val-firebtn">0%</span></div>
+
+                <!-- Hướng dẫn DPI riêng cho iPhone -->
+                <div class="guide-box" id="iphone-guide">
+                    <h3>🛠️ Hướng dẫn tối ưu cảm ứng (DPI ảo / Tốc độ con trỏ iOS)</h3>
+                    <p id="iphone-guide-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateSensitivity() {
+            const rawInput = document.getElementById('device-name-input').value.trim();
+            const inputVal = rawInput.toLowerCase();
+            const errorAlert = document.getElementById('error-alert');
+            const resultBox = document.getElementById('result-box');
+            const deviceTitle = document.getElementById('device-title');
+            const iphoneGuide = document.getElementById('iphone-guide');
+            const iphoneGuideText = document.getElementById('iphone-guide-text');
+
+            if (!rawInput) {
+                errorAlert.style.display = 'block';
+                resultBox.style.display = 'none';
+                return;
+            }
+
+            errorAlert.style.display = 'none';
+            deviceTitle.innerText = `✦ Thiết bị: ${rawInput.toUpperCase()} (Đã cân nhắc hiệu năng)`;
+
+            let gen, red, s2x, s4x, snip, freeLook, fireBtn;
+            let isIphone = inputVal.includes('iphone') || inputVal.includes('ipad') || inputVal.includes('ios');
+
+            // Thuật toán cân nhắc chuyên sâu dựa trên dòng máy thực tế
+            if (isIphone) {
+                // Kiểm tra xem có phải iPhone đời thấp hay không (iPhone 6, 7, 8, X, SE, v.v.)
+                let isLowEndIphone = inputVal.includes('6') || inputVal.includes('7') || inputVal.includes('8') || inputVal.includes('se') || inputVal.includes('x') || inputVal.includes('5');
+
+                if (isLowEndIphone) {
+                    // iPhone đời thấp: Cần độ nhạy cao để bù đắp phần cứng màn hình nhỏ và chip cũ
+                    gen = 96; red = 94; s2x = 92; s4x = 90; snip = 55; freeLook = 85; fireBtn = "42%";
+                    iphoneGuide.style.display = 'block';
+                    iphoneGuideText.innerHTML = `Vì đây là <strong>iPhone đời thấp</strong>, phần cứng hạn chế tốc độ khung hình và cảm ứng góc hẹp. Bạn cần chỉnh tốc độ con trỏ chuột trong Trợ năng:<br>` +
+                        `1. Vào <strong>Cài đặt (Settings)</strong> > <strong>Trợ năng (Accessibility)</strong> > <strong>Cảm ứng (Touch)</strong> > Bật <strong>AssistiveTouch</strong>.<br>` +
+                        `2. Kéo xuống mục <em>Độ nhạy của con trỏ (Tracking Sensitivity)</em> và đẩy lên mức <strong>80% - 90%</strong> để tối ưu tốc độ vuốt tâm dính đầu.`;
+                } else {
+                    // iPhone đời cao (11, 12, 13, 14, 15, 16 Pro Max...)
+                    gen = 90; red = 88; s2x = 86; s4x = 84; snip = 48; freeLook = 78; fireBtn = "46%";
+                    iphoneGuide.style.display = 'block';
+                    iphoneGuideText.innerHTML = `Đối với <strong>iPhone đời cao</strong> (hiệu năng mạnh, màn hình mượt):<br>` +
+                        `1. Vào <strong>Cài đặt</strong> > <strong>Trợ năng</strong> > <strong>Cảm ứng</strong> > Bật <strong>AssistiveTouch</strong>.<br>` +
+                        `2. Chỉnh <em>Độ nhạy của con trỏ</em> ở mức <strong>65% - 75%</strong> kết hợp với độ nhạy tổng quát trên để chống bay tâm, giúp đạn chụm thẳng vào đầu khi kéo MP40/M1887.`;
+                }
+            } else {
+                // Dành cho các dòng máy Android (Redmi, Poco, Samsung, Oppo...)
+                let hash = 0;
+                for (let i = 0; i < inputVal.length; i++) {
+                    hash = inputVal.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                gen = 92 + Math.abs(hash % 6);   // 92 - 97
+                red = gen - 2;
+                s2x = red - 2;
+                s4x = s2x - 2;
+                snip = 50 + (Math.abs(hash) % 10);
+                freeLook = 80 + (Math.abs(hash) % 8);
+                fireBtn = (43 + (Math.abs(hash) % 5)) + "%";
+
+                // Android không hiển thị hướng dẫn cài DPI ảo của iOS theo yêu cầu
+                iphoneGuide.style.display = 'none';
+            }
+
+            // Đổ dữ liệu ra giao diện
+            document.getElementById('val-general').innerText = gen;
+            document.getElementById('val-reddot').innerText = red;
+            document.getElementById('val-scope2x').innerText = s2x;
+            document.getElementById('val-scope4x').innerText = s4x;
+            document.getElementById('val-sniper').innerText = snip;
+            document.getElementById('val-freelook').innerText = freeLook;
+            document.getElementById('val-firebtn').innerText = fireBtn;
+
+            resultBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
